@@ -4,6 +4,7 @@ import Atmos from '../components/Atmos.astro';
 import EscherLoader from '../components/EscherLoader.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import PalettePanel from '../components/PalettePanel.astro';
 
 interface Props {
   title: string;
@@ -36,5 +37,6 @@ const {
     <Nav />
     <slot />
     <Footer />
+    {import.meta.env.DEV && <PalettePanel />}
   </body>
 </html>
