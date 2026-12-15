@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="résumé · M. Willard" bodyClass="notatnik-bg">
+<main class="notatnik">
+  <div class="notatnik-marg" aria-hidden="true"></div>
+
+  <header class="notatnik-head">
+    <div>
+      <div class="eyebrow"><span style="color:var(--crimson)">●</span> résumé · the CV side of things</div>
+      <h1 class="display">M. Willard</h1>
+      <div class="sub">
+        · Ph.D candidate · Doctoral School of the Social Sciences ·<br/>
+        · Institute of Psychology &amp; Centre for Brain Research at Jagiellonian University in Krakow ·<br/>
+        · Member of the <a href="https://s-on.pl">Society for Open Science PL</a> ·<br/>
+        · ORCID <span class="mono">0009-0005-3482-1119</span> · <a href="mailto:mayaowillard@gmail.com">mayaowillard@gmail.com</a> ·
+      </div>
+    </div>
+  </header>
+
+  <section class="note-section" style="border-bottom:none">
+    <div class="note-num display">§1</div>
+    <h2>positions</h2>
+    <dl class="cv-grid">
+      <dt>2026 → now</dt><dd>
+        <div class="role">PhD candidate · cognitive neuroscience</div>
+        <span class="meta">Working on neural theories of consciousness, metacognition, and methodology of psychedelic research.</span>
+      </dd>
+      <dt>2025 → now</dt><dd>
+        <div class="role">Co-founder · CATS Conference</div>
+        <span class="meta"><em>Conferences Acclaiming Transparent Science</em> <a href="https://cats-conference.pl">cats-conference.pl</a></span>
+      </dd>
+    </dl>
+  </section>
+</main>
+</BaseLayout>
