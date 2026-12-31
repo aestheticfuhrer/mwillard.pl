@@ -1,21 +1,23 @@
 /* mwillard.pl — Magenta Séance edition */
 :root {
-  --magenta-deep:  #520252;
+  --magenta-deep:  #532841;
   --magenta-mid:   #87245c;
   --magenta-hi:    #873897;
   --orchid:        #bd90b9;
   --indigo:        #7f6ec2;
-  --yellow:        #f3dc30;
-  --yellow-deep:   #e9ce31;
+  --yellow:        #f9da85;
+  --yellow-deep:   #f1ae1e;
   --azure:         #145fb3;
   --azure-deep:    #0c4488;
-  --crimson:       #b40a34;
+  --crimson:       #cd5170;
   --rose:          #b9396b;
   --black:         #040505;
   --white:         #ffffff;
   --bone:          #e6e8ea;
   --tarot-dark:    #2a0750;
-  --notatnik-mid:  #6b3186;
+  --notatnik-mid:  #16071c;
+  --hero-bg:       #532841;
+  --resume-head-bg: #87245c;
   --paper:         var(--magenta-deep);
   --paper-2:       var(--magenta-deep);
   --paper-3:       var(--magenta-hi);
@@ -138,7 +140,8 @@ a:hover { color: var(--white); text-decoration-color: var(--yellow); }
 /* ===== PLAKAT (homepage) ===== */
 .plakat { width: 100%; max-width: 1280px; margin: 0 auto; position: relative; }
 .plakat-hero {
-  display: grid; grid-template-columns: 1fr; gap: 50px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 50px;
+  background: var(--hero-bg);
   padding: 80px 70px 30px; align-items: end; position: relative;
 }
 .eyebrow {
@@ -370,7 +373,8 @@ a:hover { color: var(--white); text-decoration-color: var(--yellow); }
 }
 .notatnik-marg { position: absolute; left: 100px; top: 0; bottom: 0; width: 1px; background: var(--crimson); opacity: .8; }
 .notatnik-head {
-  display: grid; grid-template-columns: 1fr; gap: 40px;
+  display: grid; grid-template-columns: 1fr 280px; gap: 40px;
+  background: var(--resume-head-bg);
   padding: 70px 70px 40px 130px;
   border-bottom: 1px solid var(--yellow);
 }
@@ -389,6 +393,7 @@ a:hover { color: var(--white); text-decoration-color: var(--yellow); }
   box-shadow: 6px 8px 0 var(--crimson);
   transform: rotate(2deg); align-self: start;
 }
+.notatnik-portrait .ph { aspect-ratio: 4/5; background: var(--bone); }
 .notatnik-portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: contrast(1.05); }
 .notatnik-portrait .cap { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: var(--hand); font-size: 17px; color: var(--black); }
 .note-section { padding: 50px 70px 30px 130px; position: relative; }

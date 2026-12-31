@@ -19,9 +19,9 @@ All under `src/pages/`:
 
 | Route        | File             | Notes                                                  |
 |--------------|------------------|--------------------------------------------------------|
-| `/`          | `index.astro`    | "main": landing with 6 parts, publications from collection |
+| `/`          | `index.astro`    | "main": landing, parts I–IV (about, cats, atelier, contacts) |
 | `/seance/`   | `seance.astro`   | "séance": ring + 5 tarot cards                             |
-| `/resume/`   | `resume.astro`   | "résumé": CV                                               |
+| `/resume/`   | `resume.astro`   | "résumé": CV, works (publications from collection), activities |
 
 Old `/salon/` and `/notatnik/` redirect via `redirects` in `astro.config.mjs`. URLs stay accent-free on purpose.
 
@@ -30,7 +30,7 @@ Old `/salon/` and `/notatnik/` redirect via `redirects` in `astro.config.mjs`. U
 Page **layout and prose** live directly in the `.astro` files. **Repeating lists** live in a content collection so Maja can edit them without touching markup:
 
 - `src/content.config.ts` — Zod schema for the `notatnik` collection
-- `src/content/notatnik/index.json` — publications (shown on the main page, part II)
+- `src/content/notatnik/index.json` — publications (shown on résumé, §2)
 
 To add a publication: edit that JSON file. Don't touch the page template.
 
@@ -45,7 +45,7 @@ Defined in `src/styles/site.css`:
 
 ## Palette panel (dev only)
 
-`src/components/PalettePanel.astro` shows under `npm run dev` only: colour pickers for every `:root` hex var, live. "zapisz" POSTs to a dev middleware in `astro.config.mjs` that rewrites those vars in `site.css`. All palette-derived glows use `color-mix()` on the vars, so keep new colours as vars too.
+`src/components/PalettePanel.astro` shows under `npm run dev` only: colour pickers for every `:root` hex var, live. "zapisz" POSTs to a dev middleware in `astro.config.mjs` that rewrites those vars in `site.css`. `--hero-bg` (main hero) and `--resume-head-bg` (résumé header) exist so Maja can recolour those blocks. All palette-derived glows use `color-mix()` on the vars, so keep new colours as vars too.
 
 ## Commands
 

@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EscherDivider from '../components/EscherDivider.astro';
-import { getEntry } from 'astro:content';
-const entry = await getEntry('notatnik', 'index');
-const { publications = [] } = entry?.data ?? {};
 ---
 <BaseLayout title="M. Willard">
 <main class="plakat">
@@ -12,14 +9,15 @@ const { publications = [] } = entry?.data ?? {};
       <div class="eyebrow"><span class="dot">●</span> Oh hey there, I'm</div>
       <h1 class="display">M.<br/>Will<span class="ow">ard</span></h1>
       <div class="plakat-meta">
-        <b>Ph.D candidate</b> · Psychology MA · cognitive neuroscience · psychedelic assisted therapy ·<br/>
+        <b>Ph.D candidate</b> · Psychology MA · cognitive neuroscience · psychedelic assisted therapy<br/>
         <b>I also do art</b> · sometimes tarot · have two cats · krakow
       </div>
     </div>
+    <div class="plakat-portrait" aria-hidden="true"></div>
   </section>
 
   <div class="plakat-strap">
-    <span>● PART I → PART VI ●</span>
+    <span>● PART I → PART IV ●</span>
   </div>
 
   <section class="akt" id="akt-i">
@@ -35,31 +33,9 @@ const { publications = [] } = entry?.data ?? {};
 
   <EscherDivider variant="x" />
 
-  <section class="akt" id="akt-ii">
-    <div class="akt-num display">II</div>
-    <div class="akt-label">scientific</div>
-    <h2 class="akt-title">works</h2>
-    <div class="akt-pubs">
-      <ul>
-        {publications.map((p) => <li set:html={p.citation} />)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="akt" id="akt-iii">
-    <div class="akt-num display">III</div>
-    <div class="akt-label">community</div>
-    <h2 class="akt-title">activities</h2>
-    <div class="akt-body">
-      <p>In 2025 I co-created <em>CATS — Conferences Acclaiming Transparent Science</em> · <a href="https://cats-conference.pl">cats-conference.pl</a> · with the <a href="https://s-on.pl">Society for Open Science</a> (s-on.pl).</p>
-      <p>Plus: I do workshops, teach biology and did some things at <a href="https://knsp-uj.pl">knsp-uj.pl</a> some time ago (Jagiellonian University's Psychology Student's Association, Chair).</p>
-    </div>
-  </section>
-
-  <EscherDivider variant="circles" />
 
   <section class="akt" id="akt-iv">
-    <div class="akt-num display">IV</div>
+    <div class="akt-num display">II</div>
     <div class="akt-label">mandatory</div>
     <h2 class="akt-title">cat photos</h2>
     <div class="cat-week-row">
@@ -76,10 +52,12 @@ const { publications = [] } = entry?.data ?? {};
     </div>
   </section>
 
+  <EscherDivider variant="circles" />
+
   <section class="akt" id="akt-v">
-    <div class="akt-num display">V</div>
-    <div class="akt-label">atelier</div>
-    <h2 class="akt-title"><em>Psychological-portrait-on-commission</em> coming soon-ish.</h2>
+    <div class="akt-num display">III</div>
+    <div class="akt-label">Psychological-portraits-on-commission</div>
+    <h2 class="akt-title">coming soon-ish</h2>
     <div class="akt-body">
       <p>In admiration of Witkacy and Leon Chwistek. Side projects: collage, posters, tarot séances.</p>
     </div>
@@ -94,7 +72,7 @@ const { publications = [] } = entry?.data ?? {};
   </section>
 
   <section class="akt" id="akt-vi" style="border-bottom:none">
-    <div class="akt-num display">VI</div>
+    <div class="akt-num display">IV</div>
     <div class="akt-label">appendix</div>
     <h2 class="akt-title">contacts</h2>
     <div class="akt-body">

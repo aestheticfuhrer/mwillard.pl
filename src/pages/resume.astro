@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+const entry = await getEntry('notatnik', 'index');
+const { publications = [] } = entry?.data ?? {};
 ---
 <BaseLayout title="résumé · M. Willard" bodyClass="notatnik-bg">
 <main class="notatnik">
@@ -7,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <header class="notatnik-head">
     <div>
-      <div class="eyebrow"><span style="color:var(--crimson)">●</span> résumé · the CV side of things</div>
+      <div class="eyebrow"><span style="color:var(--crimson)">●</span> résumé</div>
       <h1 class="display">M. Willard</h1>
       <div class="sub">
         · Ph.D candidate · Doctoral School of the Social Sciences ·<br/>
@@ -16,9 +19,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         · ORCID <span class="mono">0009-0005-3482-1119</span> · <a href="mailto:mayaowillard@gmail.com">mayaowillard@gmail.com</a> ·
       </div>
     </div>
+    <div class="notatnik-portrait" aria-hidden="true"><div class="ph"></div></div>
   </header>
 
-  <section class="note-section" style="border-bottom:none">
+  <section class="note-section">
     <div class="note-num display">§1</div>
     <h2>positions</h2>
     <dl class="cv-grid">
@@ -26,11 +30,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="role">PhD candidate · cognitive neuroscience</div>
         <span class="meta">Working on neural theories of consciousness, metacognition, and methodology of psychedelic research.</span>
       </dd>
-      <dt>2025 → now</dt><dd>
-        <div class="role">Co-founder · CATS Conference</div>
-        <span class="meta"><em>Conferences Acclaiming Transparent Science</em> <a href="https://cats-conference.pl">cats-conference.pl</a></span>
-      </dd>
     </dl>
+  </section>
+
+  <section class="note-section">
+    <div class="note-num display">§2</div>
+    <h2>works <span class="en">scientific</span></h2>
+    <ol class="pub-list">
+      {publications.map((p) => <li set:html={p.citation} />)}
+    </ol>
+  </section>
+
+  <section class="note-section" style="border-bottom:none">
+    <div class="note-num display">§3</div>
+    <h2>activities <span class="en">community</span></h2>
+    <div class="akt-body">
+      <p>In 2025 I co-created <em>CATS — Conferences Acclaiming Transparent Science</em> · <a href="https://cats-conference.pl">cats-conference.pl</a> · with the <a href="https://s-on.pl">Society for Open Science</a> (s-on.pl).</p>
+      <p>Plus: I do workshops, teach biology and did some things at <a href="https://knsp-uj.pl">knsp-uj.pl</a> some time ago (Jagiellonian University's Psychology Students' Association, Chair).</p>
+    </div>
   </section>
 </main>
 </BaseLayout>
