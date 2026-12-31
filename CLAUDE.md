@@ -1,6 +1,6 @@
 # mwillard.pl
 
-The public Astro site for Maja Willard (signs as "M. Willard"). English-language portfolio (switched from Polish 2026-12). Three pages, no CMS, no JS framework, deployed as plain static files to GitHub Pages.
+The public Astro site for Maja Willard (signs as "M. Willard"). English-language portfolio (switched from Polish 2026-12). Two pages, no CMS, no JS framework, deployed as plain static files to GitHub Pages.
 
 **This is the public repo.** Anything committed here is visible to the world. Iterate on new ideas in `../studio/` first; copy finished pieces here when they're ready.
 
@@ -19,11 +19,10 @@ All under `src/pages/`:
 
 | Route        | File             | Notes                                                  |
 |--------------|------------------|--------------------------------------------------------|
-| `/`          | `index.astro`    | "main": landing, parts I–IV (about, cats, atelier, contacts) |
-| `/seance/`   | `seance.astro`   | "séance": ring + 5 tarot cards                             |
+| `/`          | `index.astro`    | "main": parts I–III (about, contacts, cat photos)         |
 | `/resume/`   | `resume.astro`   | "résumé": CV, works (publications from collection), activities |
 
-Old `/salon/` and `/notatnik/` redirect via `redirects` in `astro.config.mjs`. URLs stay accent-free on purpose.
+Séance page deleted 2026-12-31 (copy in `../studio/archive/deleted-2026-12-31/`). Old `/salon/`, `/seance/` → `/` and `/notatnik/` → `/resume/` via `redirects` in `astro.config.mjs`. URLs stay accent-free on purpose.
 
 ## Content model (hybrid)
 

@@ -1,14 +1,12 @@
 ---
 const path = Astro.url.pathname;
 const isHome = path === '/' || path === '';
-const isSeance = path.startsWith('/seance');
 const isResume = path.startsWith('/resume');
 ---
 <header class="site-nav">
   <a class="mark" href="/" aria-label="mwillard.pl, main page"><i></i></a>
   <nav>
     <a href="/" class:list={[{ active: isHome }]}>main</a>
-    <a href="/seance/" class:list={[{ active: isSeance }]}>séance</a>
     <a href="/resume/" class:list={[{ active: isResume }]}>résumé</a>
   </nav>
 </header>

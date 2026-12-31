@@ -28,6 +28,6 @@ const paletteSaver = {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mwillard.pl',
-  redirects: { '/salon': '/seance', '/notatnik': '/resume' },
+  redirects: { '/salon': '/', '/seance': '/', '/notatnik': '/resume' },
   vite: { plugins: [paletteSaver] },
 });
