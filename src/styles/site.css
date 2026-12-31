@@ -269,12 +269,6 @@ a:hover { color: var(--white); text-decoration-color: var(--yellow); }
   color: var(--white);
 }
 .note-section h2 .en { font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--yellow); vertical-align: middle; margin-left: 14px; }
-.cv-grid { display: grid; grid-template-columns: 150px 1fr; gap: 18px 30px; margin: 0; font-size: 14.5px; }
-.cv-grid dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--yellow); padding-top: 4px; }
-.cv-grid dd { margin: 0; border-left: 2px solid var(--crimson); padding-left: 14px; color: var(--bone); }
-.cv-grid .role { font-family: var(--display); font-size: 20px; font-weight: 600; margin-bottom: 4px; color: var(--white); }
-.cv-grid .meta { display: block; font-size: 13px; line-height: 1.55; color: var(--bone); margin-top: 4px; }
-.cv-grid .meta em { color: var(--yellow); font-style: italic; }
 .pub-list { margin: 0; padding-left: 18px; color: var(--bone); }
 .pub-list li { font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
 .pub-list li em { color: var(--white); font-style: italic; }
