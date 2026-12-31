@@ -10,11 +10,12 @@
   <div class="label"><em>become ungovernable</em></div>
 </div>
 <script is:inline>
-  setTimeout(function () {
+  (function () {
     var el = document.getElementById('escherLoader');
-    if (el) el.classList.add('gone');
-  }, 3400);
-  document.getElementById('escherLoader').addEventListener('click', function () {
-    this.classList.add('gone');
-  });
+    // Play once per visit: skip it when moving between pages of the site.
+    if (sessionStorage.getItem('mw-seen')) { el.remove(); return; }
+    sessionStorage.setItem('mw-seen', '1');
+    setTimeout(function () { el.classList.add('gone'); }, 2000);
+    el.addEventListener('click', function () { el.classList.add('gone'); });
+  })();
 </script>
